@@ -844,6 +844,7 @@ const reserveSubmit = document.querySelector("#reserve-submit");
 const reserveReset = document.querySelector("#reserve-reset");
 const reserveList = document.querySelector("#reserve-list");
 const reserveEmpty = document.querySelector("#reserve-empty");
+const reserveEmptyAction = document.querySelector("#reserve-empty-action");
 const reserveCount = document.querySelector("#reserve-count");
 const filterButtons = document.querySelectorAll(".filter-button");
 const reserveDetail = document.querySelector("#reserve-detail");
@@ -1061,13 +1062,14 @@ function renderReservations() {
 
     // 예약이 아예 없는 경우와 선택한 주제의 예약만 없는 경우를 나눠서 안내
     if (reservations.length === 0) {
-        reserveEmpty.textContent = "아직 예약한 수업이 없습니다. 메뉴의 '화상수업 예약'에서 첫 수업을 예약해 보세요.";
+        reserveEmpty.textContent = "아직 예약한 수업이 없습니다. 아래 버튼을 눌러 첫 수업을 예약해 보세요.";
     } else if (shownCount === 0) {
         reserveEmpty.textContent = "'" + currentTopic + "' 주제로 예약한 수업이 없습니다. 다른 주제를 고르거나 '전체'를 눌러 보세요.";
     }
 
     reserveList.hidden = shownCount === 0;
     reserveEmpty.hidden = shownCount > 0;
+    reserveEmptyAction.hidden = reservations.length > 0;
 }
 
 function showReservationDetail(reservation, opener) {

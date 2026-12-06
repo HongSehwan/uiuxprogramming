@@ -33,8 +33,8 @@ header {
     padding-bottom: 32px;
 }
 
-/* 첫 화면에서 바로 예약으로 이동하는 링크 */
-.header-link {
+/* 버튼처럼 보이는 이동 링크 (첫 화면, 빈 예약 내역) */
+.link-button {
     display: inline-block;
     padding: 12px 18px;
     border-radius: 10px;
@@ -44,7 +44,7 @@ header {
     text-decoration: none;
 }
 
-.header-link:hover {
+.link-button:hover {
     background-color: #2f4f9e;
 }
 section {
@@ -346,7 +346,9 @@ body.dark #subscribeMessage.is-error {
 
 .agree-row input {
     flex: 0 0 auto;
-    margin-top: 6px;
+    width: 20px;
+    height: 20px;
+    margin-top: 4px;
 }
 
 
@@ -513,7 +515,7 @@ body.dark .training-flow .progress__item.is-active {color: #b9b5ff;}
     border-radius: 999px;
     color: #9d243d;
     background-color: #fbeaee;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -534,7 +536,7 @@ body.dark .training-flow .progress__item.is-active {color: #b9b5ff;}
     margin-top: 16px;
 }
 
-.training-flow .check-row input {margin-top: 6px;}
+.training-flow .check-row input {width: 20px; height: 20px; margin-top: 4px;}
 .training-flow .check-row small {display: block; color: #555763;}
 .training-flow .sentence-options {
     margin-top: 12px;
@@ -542,6 +544,8 @@ body.dark .training-flow .progress__item.is-active {color: #b9b5ff;}
     border-radius: 12px;
 }
 .training-flow .inline-options {display: flex; flex-wrap: wrap; gap: 16px;}
+.training-flow .inline-options label {display: flex; align-items: center; gap: 6px; min-height: 44px;}
+.training-flow .inline-options input {width: 20px; height: 20px;}
 body.dark .training-flow .check-row small {color: #f4f4f8;}
 
 .training-flow .summary-list > div {
@@ -817,16 +821,35 @@ body.dark .word-quiz h2 {
     font: inherit;
 }
 
+/* 휴대폰에서 누르기 쉽도록 선택지 한 줄을 44px 이상 버튼처럼 표시 */
 .reserve-form .choice-row {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid #b8b7c5;
+    border-radius: 10px;
     font-weight: 400;
+    cursor: pointer;
+}
+
+.reserve-form fieldset .choice-row {
+    margin-bottom: 8px;
+}
+
+/* 선택된 항목은 테두리와 배경색으로 표시 */
+.reserve-form .choice-row:has(input:checked) {
+    border: 2px solid #635bff;
+    background-color: #eef2fb;
+    font-weight: 700;
 }
 
 .reserve-form .choice-row input {
     flex: 0 0 auto;
-    width: auto;
+    width: 20px;
+    height: 20px;
+    margin: 0;
     accent-color: #635bff;
 }
 
@@ -924,6 +947,11 @@ body.dark .reserve-card {
 }
 
 body.dark .feedback-area {
+    background-color: #2d2e38;
+}
+
+body.dark .reserve-form .choice-row:has(input:checked) {
+    border-color: #ffd166;
     background-color: #2d2e38;
 }
 
@@ -1201,11 +1229,11 @@ body.dark .empty-message {
     .detail-list dt {flex-basis: auto;}
     .training-flow .step-actions {flex-direction: column-reverse;}
     .training-flow input[type="checkbox"],
-    .training-flow input[type="radio"] {width: auto;}
+    .training-flow input[type="radio"] {width: 20px;}
 
     /* 체크박스는 100% 너비에서 제외 (동의 문구가 세로로 깨지는 문제 방지) */
     .agree-row input {
-        width: auto;
+        width: 20px;
     }
 
     /* 오늘의 단어 학습: 모바일에서는 정보와 버튼을 한 열로 배치 */
