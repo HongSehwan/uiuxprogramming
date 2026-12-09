@@ -224,7 +224,8 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 h3:focus-visible,
-.panel:focus-visible {
+.panel:focus-visible,
+input[type="date"]:focus-within {
     outline: 3px solid #2f4f9e;
     outline-offset: 3px;
 }
@@ -235,7 +236,8 @@ body.dark input:focus-visible,
 body.dark select:focus-visible,
 body.dark textarea:focus-visible,
 body.dark h3:focus-visible,
-body.dark .panel:focus-visible {
+body.dark .panel:focus-visible,
+body.dark input[type="date"]:focus-within {
     outline-color: #ffd166;
 }
 
@@ -941,6 +943,37 @@ body.dark .word-quiz h2 {
     border-bottom: 1px solid #deddea;
 }
 
+/* 예약 성공 뒤 다음 행동 버튼 */
+.next-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.next-actions[hidden] {
+    display: none;
+}
+
+/* 방금 저장한 예약 강조 */
+.reserve-list li.is-new {
+    padding: 12px;
+    border-radius: 10px;
+    background-color: #e7f7ed;
+}
+
+.new-badge {
+    padding: 2px 8px;
+    border-radius: 999px;
+    color: #ffffff;
+    background-color: #245c3a;
+    font-size: 14px;
+}
+
+body.dark .reserve-list li.is-new {
+    background-color: #2d2e38;
+}
+
 body.dark .reserve-card {
     background-color: #50515f;
     border-color: #2d2e38;
@@ -1223,11 +1256,11 @@ body.dark .empty-message {
         scroll-margin-top: 90px;
     }
 
-    .modal-actions {flex-direction: column-reverse;}
+    .modal-actions {flex-direction: column;}
     .modal-actions button {width: 100%;}
     .detail-list > div {flex-direction: column; gap: 4px;}
     .detail-list dt {flex-basis: auto;}
-    .training-flow .step-actions {flex-direction: column-reverse;}
+    .training-flow .step-actions {flex-direction: column;}
     .training-flow input[type="checkbox"],
     .training-flow input[type="radio"] {width: 20px;}
 
@@ -1270,7 +1303,8 @@ body.dark .empty-message {
         padding: 20px;
     }
 
+    /* 기말: 화면 순서와 Tab 순서가 같도록 HTML 순서대로 세로 배치 */
     .form-actions {
-        flex-direction: column-reverse;
+        flex-direction: column;
     }
 }

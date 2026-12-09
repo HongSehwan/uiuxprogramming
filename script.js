@@ -844,7 +844,11 @@ const reserveSubmit = document.querySelector("#reserve-submit");
 const reserveReset = document.querySelector("#reserve-reset");
 const reserveList = document.querySelector("#reserve-list");
 const reserveEmpty = document.querySelector("#reserve-empty");
-const reserveEmptyAction = document.querySelector("#reserve-empty-action");
+const reserveAddLink = document.querySelector("#reserve-add-link");
+const reserveNext = document.querySelector("#reserve-next");
+const reserveAgain = document.querySelector("#reserve-again");
+// 방금 저장한 예약을 목록에서 표시하기 위한 "날짜 시간" 값
+let newReservationKey = "";
 const reserveCount = document.querySelector("#reserve-count");
 const filterButtons = document.querySelectorAll(".filter-button");
 const reserveDetail = document.querySelector("#reserve-detail");
@@ -1047,6 +1051,14 @@ function renderReservations() {
             detailButton.setAttribute("aria-label", r.date + " " + r.time + " 예약 상세 보기");
             detailButton.addEventListener("click", () => showReservationDetail(r, detailButton));
 
+            if (r.date + " " + r.time === newReservationKey) {
+                const badge = document.createElement("strong");
+                badge.className = "new-badge";
+                badge.textContent = "방금 예약";
+                item.classList.add("is-new");
+                item.appendChild(badge);
+            }
+
             item.appendChild(text);
             item.appendChild(detailButton);
             reserveList.appendChild(item);
@@ -1069,7 +1081,7 @@ function renderReservations() {
 
     reserveList.hidden = shownCount === 0;
     reserveEmpty.hidden = shownCount > 0;
-    reserveEmptyAction.hidden = reservations.length > 0;
+    reserveAddLink.textContent = reservations.length === 0 ? "첫 수업 예약하러 가기" : "새 수업 예약하기";
 }
 
 function showReservationDetail(reservation, opener) {
@@ -1083,16 +1095,19 @@ function showReservationDetail(reservation, opener) {
     openModal(reserveDetail, opener);
 }
 
-filterButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-        currentTopic = button.dataset.topic;
+// 주제 버튼의 선택 표시를 바꾸고 목록을 다시 그림
+function selectTopic(topic) {
+    currentTopic = topic;
 
-        filterButtons.forEach((other) => {
-            other.setAttribute("aria-pressed", other === button ? "true" : "false");
-        });
-
-        renderReservations();
+    filterButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", button.dataset.topic === topic ? "true" : "false");
     });
+
+    renderReservations();
+}
+
+filterButtons.forEach((button) => {
+    button.addEventListener("click", () => selectTopic(button.dataset.topic));
 });
 
 function finishReserving() {
@@ -1140,15 +1155,30 @@ function saveReservation() {
 
     finishReserving();
     reserveForm.reset();
-    renderReservations();
-    showReserveStatus("예약이 완료되었습니다! " + newReservation.name + "님, " + newReservation.date + " " + newReservation.time + "에 '" + newReservation.topic + "' 수업에서 만나요. '나의 예약 내역'에서 확인할 수 있습니다.", "is-success");
+    // 다른 주제를 보고 있어도 새 예약이 가려지지 않도록 '전체'로 바꿈
+    newReservationKey = newReservation.date + " " + newReservation.time;
+    selectTopic("전체");
+    showReserveStatus("예약이 완료되었습니다! " + newReservation.name + "님, " + newReservation.date + " " + newReservation.time + "에 '" + newReservation.topic + "' 수업에서 만나요. 아래 버튼으로 예약 내역을 확인하거나 다른 수업을 이어서 예약할 수 있습니다.", "is-success");
+    reserveNext.hidden = false;
 }
+
+// 새 예약을 다시 작성하기 시작하면 이전 예약의 다음 행동 버튼은 숨김
+reserveForm.addEventListener("input", () => {
+    reserveNext.hidden = true;
+});
+
+reserveAgain.addEventListener("click", () => {
+    reserveNext.hidden = true;
+    showReserveStatus("", "");
+    reserveName.focus();
+});
 
 function handleReserveSubmit(event) {
     event.preventDefault();
 
     // 제출 중에는 다시 제출되지 않게 막기
     if (isReserving) return;
+    reserveNext.hidden = true;
 
     // 모든 항목을 검사하고 틀린 항목 이름을 모으기
     const wrongFields = [];
@@ -1193,6 +1223,7 @@ reserveForm.addEventListener("reset", () => {
 
     showReserveStatus("", "");
     finishReserving();
+    reserveNext.hidden = true;
 
     // 다시 작성, 처음부터 입력하기, 예약 성공 모두 임시값 삭제
     clearDraft(reserveDraftKey, reserveDraftStatus, reserveRestart);

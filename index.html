@@ -42,7 +42,7 @@
 
     <header>
         <h1>영어 울렁증 극복 서비스</h1>
-        <p>탄탄한 영어 기본기를 쌓고 원어민과 직접 소통하며 영어에 대한 두려움을 자신감으로 바꿉니다.</p>
+        <p>영어로 말하기가 두렵고 부담스러운 학습자를 위한 서비스입니다. 수준에 맞는 단어와 문장을 익히고, 원어민 선생님과의 1:1 화상수업을 예약해 영어에 대한 두려움을 자신감으로 바꿔 보세요.</p>
         <!-- 13주차 1차 테스트: 메뉴를 열지 않아도 예약으로 바로 이동 -->
         <a class="link-button" href="#reserve">원어민 화상수업 예약하기</a>
     </header>
@@ -425,6 +425,12 @@
 
                 <p id="reserve-status" class="reserve-status" aria-live="polite"></p>
 
+                <!-- 예약 성공 뒤 다음 행동 -->
+                <div id="reserve-next" class="next-actions" hidden>
+                    <a class="link-button" href="#reservations">나의 예약 내역에서 확인하기</a>
+                    <button id="reserve-again" class="sub-button" type="button">다른 수업 이어서 예약하기</button>
+                </div>
+
                 <div class="form-actions">
                     <button id="reserve-reset" class="sub-button" type="reset">다시 작성</button>
                     <button id="reserve-submit" type="submit">예약 신청하기</button>
@@ -444,9 +450,9 @@
             <p id="reserve-count" class="reserve-count" aria-live="polite"></p>
             <ul id="reserve-list" class="reserve-list"></ul>
             <p id="reserve-empty" class="empty-message" hidden></p>
-            <!-- 예약이 하나도 없을 때만 표시, 메뉴를 열지 않아도 예약 폼으로 이동 -->
-            <p id="reserve-empty-action" hidden>
-                <a class="link-button" href="#reserve">첫 수업 예약하러 가기</a>
+            <!-- 메뉴를 열지 않아도 예약 폼으로 이동, 예약이 없으면 '첫 수업'으로 문구 변경 -->
+            <p>
+                <a id="reserve-add-link" class="link-button" href="#reserve">새 수업 예약하기</a>
             </p>
         </section>
 
